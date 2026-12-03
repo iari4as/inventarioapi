@@ -1,0 +1,16 @@
+services:
+  inventarioapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: inventarioapi:latest
+    container_name: inventarioapi
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    networks:
+      - inventario_net
+
+networks:
+  inventario_net:
+    driver: bridge
